@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>速率單元｜像素運動場（小六）</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%2325243A'/%3E%3Crect x='3' y='3' width='10' height='10' fill='%23F5B731'/%3E%3Crect x='6' y='6' width='4' height='4' fill='%23E14B3C'/%3E%3C/svg%3E">
+<style>
+:root{
+  --primary:#E14B3C; --secondary:#2E5CA8; --accent:#F5B731;
+  --success:#2E9E63; --bg:#F3EFE1; --card:#FFFDF6; --text:#25243A;
+  --muted:#6F6B80; --ink:#25243A; --pale:#E9E4D2;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg)}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  background-color:var(--bg);
+  background-image:linear-gradient(0deg,rgba(37,36,58,.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(37,36,58,.035) 1px,transparent 1px);
+  background-size:16px 16px;color:var(--text);line-height:1.8;
+  -webkit-text-size-adjust:100%;image-rendering:pixelated}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:18px 16px 60px}
+
+/* ===== 頂列 ===== */
+.hero{background:var(--secondary);color:#FFFDF6;border-bottom:4px solid var(--ink);
+  box-shadow:0 4px 0 rgba(37,36,58,.2)}
+.hero-inner{max-width:980px;margin:0 auto;padding:18px 16px;display:flex;
+  align-items:center;gap:16px;flex-wrap:wrap}
+.hero-icon{font-size:40px;filter:drop-shadow(3px 3px 0 rgba(37,36,58,.5))}
+.hero-txt{flex:1;min-width:220px}
+.back-home{display:inline-block;font-size:13px;font-weight:700;opacity:.9;
+  border-bottom:2px solid rgba(255,253,246,.5);margin-bottom:4px}
+.back-home:hover{opacity:1}
+.hero h1{font-size:24px;font-weight:700;letter-spacing:1px}
+.hero p{font-size:14px;opacity:.92;margin-top:3px}
+.hero-actions{display:flex;gap:8px;flex-wrap:wrap}
+.hbtn{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;font-size:14px;
+  font-weight:700;border:3px solid #FFFDF6;background:rgba(255,253,246,.14);color:#FFFDF6;
+  transition:.12s;white-space:nowrap}
+.hbtn:hover{background:rgba(255,253,246,.26)}
+.hbtn.solid{background:var(--accent);color:#3A2C05;border-color:var(--ink);
+  box-shadow:3px 3px 0 var(--ink)}
+.hbtn.solid:hover{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--ink)}
+
+/* ===== 課程卡 ===== */
+.unit-note{background:#FFF3C9;border:3px solid var(--ink);border-left-width:8px;
+  padding:13px 16px;margin:16px 0;font-size:15px}
+.unit-note b{color:#7a5c05}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px;margin:16px 0}
+.lcard{background:var(--card);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+  padding:0;overflow:hidden;display:flex;flex-direction:column;transition:.12s}
+.lcard:hover{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink)}
+.lcard-top{padding:16px 17px 13px;color:#FFFDF6;border-bottom:3px solid var(--ink)}
+.lcard-no{font-size:12px;font-weight:700;letter-spacing:2px;opacity:.9}
+.lcard h2{font-size:19px;font-weight:700;letter-spacing:1px;margin:3px 0 5px}
+.lcard-sub{font-size:13px;opacity:.94}
+.lcard-body{padding:13px 17px 15px;flex:1;display:flex;flex-direction:column}
+.lcard-key{font-size:13.5px;line-height:1.85;margin-bottom:10px}
+.lcard-meta{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tag{font-size:12px;font-weight:700;padding:2px 9px;border:2px solid var(--ink);background:var(--pale)}
+.tag.blue{background:#E8F0FF;border-color:var(--secondary);color:#1C3F73}
+.tag.green{background:#E4F6EB;border-color:var(--success);color:#1B6B42}
+.tag.red{background:#FFE3E1;border-color:var(--danger,#D33A3A);color:#9E2222}
+.go{margin-top:auto;display:block;text-align:center;padding:11px;font-size:15px;font-weight:700;
+  letter-spacing:1px;background:var(--primary);color:#FFFDF6;border-top:3px solid var(--ink);
+  transition:.12s}
+.lcard:hover .go{background:var(--accent);color:#3A2C05}
+
+/* ===== 說明 ===== */
+.box{background:var(--card);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
+  padding:18px;margin:14px 0}
+.box h3{font-size:17px;color:var(--secondary);margin-bottom:9px;letter-spacing:1px}
+.box ul{margin-left:20px;font-size:14.5px;line-height:1.95}
+.box li{margin-bottom:3px}
+.box b{color:var(--secondary)}
+.warn{background:#FFF4E5;border:3px dashed var(--primary);padding:13px 15px;
+  margin:12px 0;font-size:14px}
+.warn b{color:#9E2222}
+.foot{text-align:center;font-size:13px;color:var(--muted);margin-top:26px;line-height:1.9}
+@media(max-width:640px){
+  .hero h1{font-size:20px}
+  .grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-icon">🏃</div>
+    <div class="hero-txt">
+      <a class="back-home" href="../../index.html">← 返數學總站</a>
+      <h1>速率單元｜像素運動場</h1>
+      <p>小六年級數學 · 三課完整單元 · 拖住滑塊自己發現規律</p>
+    </div>
+    <div class="hero-actions">
+      <button class="hbtn solid" id="btnQr">📱 本頁 QR</button>
+      <a class="hbtn" href="README.md" target="_blank">📖 使用說明</a>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <div class="unit-note">
+    <b>🎯 學習目標</b>　由「速率是什麼」開始，逐步學到追及（速率差）同相遇（速率和）。<br>
+    每課都會先做 <b>5 題分層診斷</b>，系統按你的程度派題；做完 <b>4 題出門票</b> 就會產生一張學習報告卡畀老師。<br>
+    <b>建議每課 15–19 分鐘</b>，課堂上只列式，慢慢計數值留返屋企做。
+  </div>
+
+  <div class="grid">
+
+    <div class="lcard">
+      <div class="lcard-top" style="background:#2E9E63">
+        <div class="lcard-no">第 1 課</div>
+        <h2>速率的基本關係</h2>
+        <div class="lcard-sub">速率是什麼？路程 ÷ 速率 × 時間</div>
+      </div>
+      <div class="lcard-body">
+        <div class="lcard-key">理解速率是單位時間內所通過的距離，能在路程、速率與時間之間互相求值，計算前先統一時間單位。</div>
+        <div class="lcard-meta">
+          <span class="tag blue">★★ 推演三步</span>
+          <span class="tag green">互動探究台</span>
+          <span class="tag">15–19 分鐘</span>
+        </div>
+        <a class="go" href="速率基本關係.html">開始第 1 課 →</a>
+      </div>
+    </div>
+
+    <div class="lcard">
+      <div class="lcard-top" style="background:#F5B731">
+        <div class="lcard-no" style="color:#3A2C05">第 2 課</div>
+        <h2 style="color:#3A2C05">追及問題（速率差）</h2>
+        <div class="lcard-sub" style="color:#3A2C05">同向而行 · 差距 ÷ 速率差</div>
+      </div>
+      <div class="lcard-body">
+        <div class="lcard-key">能以速率差解決同向而行的追及問題，明白兩人走過的路程之差等於原有的差距，能處理速率改變的兩步題。</div>
+        <div class="lcard-meta">
+          <span class="tag blue">★★ 推演三步</span>
+          <span class="tag green">互動探究台</span>
+          <span class="tag">16–19 分鐘</span>
+        </div>
+        <a class="go" href="追及問題（速率差）.html">開始第 2 課 →</a>
+      </div>
+    </div>
+
+    <div class="lcard">
+      <div class="lcard-top" style="background:#E14B3C">
+        <div class="lcard-no">第 3 課</div>
+        <h2>相遇問題（速率和）</h2>
+        <div class="lcard-sub">相向而行 · 路程 ÷ 速率和</div>
+      </div>
+      <div class="lcard-body">
+        <div class="lcard-key">能以速率和解決相向而行的相遇問題，明白兩人走過的路程相加等於總路程，能處理背向而行與速率改變的進階題。</div>
+        <div class="lcard-meta">
+          <span class="tag blue">★★ 推演三步</span>
+          <span class="tag green">互動探究台</span>
+          <span class="tag red">教材勘誤已標明</span>
+        </div>
+        <a class="go" href="相遇問題（速率和）.html">開始第 3 課 →</a>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="box">
+    <h3>🔍 探究環節：拖住滑塊，自己發現規律</h3>
+    <ul>
+      <li><b>🤝 相向而行</b> → 兩人每分鐘一起靠近幾多米？（速率和）</li>
+      <li><b>🏃 同向而行</b> → 後面的人每分鐘追近幾多米？（速率差）</li>
+      <li><b>↔️ 背向而行</b> → 兩人分開後幾多分鐘相距最遠？</li>
+      <li>撳「<b>🎯 跳到相遇時刻</b>」直接看關鍵一刻，再改速率試多幾次</li>
+    </ul>
+  </div>
+
+  <div class="box">
+    <h3>📚 每課包含</h3>
+    <ul>
+      <li><b>5 題分層診斷</b>（滿分 15 分，依難度配分）→ 自動判定 ★／★★／★★★ 層級</li>
+      <li><b>互動探究台</b>（滑塊＋動畫，無限次練習）</li>
+      <li><b>推演三步</b> ＋ <b>12 題分步列式</b> ＋ <b>6 題錯例醫院</b>（只睇列式斷症）</li>
+      <li><b>12 題出門票</b>（每層派 4 題，只作一次、答錯即鎖）</li>
+      <li><b>課後功課</b> 2 題 ＋ <b>錯題重練</b>（自動配對同類型變式題）</li>
+      <li><b>學習報告卡</b>（PNG）→ 交畀老師</li>
+    </ul>
+  </div>
+
+  <div class="warn">
+    <b>📖 教材依據</b>　《補充教材二 速率問題(一) 空卷》（2025-11-19 版）P.1-2、<br>
+    《補充教材二 速率問題(二) 相遇》答案版 P.1-2。每題均標明教材出處與預估秒數，老師可逐題核對。<br><br>
+    <b>⚠️ 勘誤</b>　速率問題(二) P.2 堂練 1，課本印「(1.2＋1.25)×300 ＝ 12.25(米)」與「＝900(米)」兩個答案皆有誤，<br>
+    正確應為 <b>735 米</b>。第 3 課的錯例醫院已把這一點列為斷症題。
+  </div>
+
+  <div class="foot">
+    速率單元｜像素運動場 · 小六數學互動教材<br>
+    課堂上只列式，慢慢計數值留返屋企做 · 進度只存喺自己部機
+  </div>
+</div>
+
+<div class="qr-mask" id="qrMask" hidden>
+  <div class="box" style="max-width:420px;margin:60px auto;position:relative">
+    <h3>📱 掃描 QR 開啟本頁</h3>
+    <div id="qrBox" style="text-align:center;margin:12px 0"></div>
+    <p style="font-size:13px;color:#6F6B80;text-align:center;word-break:break-all" id="qrUrl"></p>
+    <button class="hbtn solid" style="margin:14px auto 0;display:flex;width:max-content"
+            onclick="document.getElementById('qrMask').hidden=true">關閉</button>
+  </div>
+</div>
+
+<script src="qrcode.min.js"></script>
+<script>
+(function(){
+  var mask=document.getElementById("qrMask");
+  document.getElementById("btnQr").onclick=function(){
+    var url=location.href.split("#")[0];
+    document.getElementById("qrUrl").textContent=url;
+    var box=document.getElementById("qrBox");
+    box.innerHTML="";
+    try{ new QRCode(box,{text:url,width:260,height:260}); }catch(e){ box.textContent=url; }
+    mask.hidden=false;
+    mask.style.cssText="position:fixed;inset:0;z-index:99;background:rgba(37,36,58,.72);overflow:auto";
+  };
+  mask.onclick=function(e){ if(e.target===mask) mask.hidden=true; };
+})();
+</script>
+</body>
+</html>
